@@ -16,6 +16,7 @@ dependencies = [
   "psycopg[binary]>=3.3.2",
   "python-dateutil",
   "sentry-sdk[django]>=2.49.0",
+  "django-stubs-ext",
 ]
 requires-python = ">=3.15"
 

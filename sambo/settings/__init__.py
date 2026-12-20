@@ -2,6 +2,9 @@ import importlib.resources
 from pathlib import Path
 
 import dj_database_url
+import django_stubs_ext
+
+django_stubs_ext.monkeypatch()
 
 DATABASES = {
     "default": dj_database_url.config(default="postgres:///sambo"),
