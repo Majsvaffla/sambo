@@ -3,7 +3,7 @@
 {
     languages.python = {
         enable = true;
-        version = "3.13";
+        version = "3.15";
         uv = {
             enable = true;
             sync.enable = true;
@@ -23,9 +23,9 @@
     packages = with pkgs; [
         nil
         nixpkgs-fmt
-        python313Packages.django-types
-        python313Packages.ty
-        python313Packages.types-python-dateutil
+        python315Packages.django-types
+        python315Packages.ty
+        python315Packages.types-python-dateutil
         ruff
         shellcheck
         yaml-language-server

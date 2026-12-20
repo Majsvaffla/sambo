@@ -31,7 +31,7 @@ def set_random_password(modeladmin: UserAdmin, request: HttpRequest, queryset: Q
         user.save()
         messages.info(request, f"Nytt lösenord: {password}")
 
-    except (User.DoesNotExist, User.MultipleObjectsReturned):
+    except User.DoesNotExist, User.MultipleObjectsReturned:
         messages.warning(request, "Välj exakt en användare att återställa lösenordet för.")
 
 

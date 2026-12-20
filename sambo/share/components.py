@@ -2,13 +2,13 @@ from base64 import b64encode
 
 import filetype  # type: ignore[import-untyped]
 import htpy as h
-from django.http import HttpRequest
 from django.templatetags.static import static
 from django.urls import reverse
+lazy from django.http import HttpRequest
 
 from sambo import honeypot
 from sambo.components import page
-from sambo.share.models import Upload
+lazy from sambo.share.models import Upload
 
 
 def _page(request: HttpRequest, *content: h.Node, title: str) -> h.Element:

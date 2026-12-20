@@ -1,4 +1,4 @@
-from decimal import Decimal
+lazy from decimal import Decimal
 
 from django.utils.formats import number_format
 

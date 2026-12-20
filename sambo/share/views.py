@@ -1,6 +1,6 @@
 import typing as t
 from io import BytesIO
-from uuid import UUID
+lazy from uuid import UUID
 
 import filetype  # type: ignore[import-untyped]
 from django.http import FileResponse, HttpRequest, HttpResponse

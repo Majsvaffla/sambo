@@ -1,4 +1,4 @@
-from uuid import UUID
+lazy from uuid import UUID
 
 from django.core.exceptions import BadRequest
 from django.http import HttpRequest, HttpResponse

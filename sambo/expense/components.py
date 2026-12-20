@@ -1,18 +1,22 @@
 import json
 from collections import defaultdict
-from collections.abc import Iterable, Iterator, Sequence
-from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
+lazy from datetime import date
 
 import htpy as h
-from django.http import HttpRequest
 from django.templatetags.static import static
 from django.urls import reverse
+lazy from django.http import HttpRequest
 
 from sambo.components import page
 
 from .formatters import format_money
-from .models import Bill, Expense
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator, Sequence
+
+    from .models import Bill, Expense
 
 
 def _page(request: HttpRequest, *content: h.Node, title: str) -> h.Element:

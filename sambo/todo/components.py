@@ -1,13 +1,15 @@
-from collections.abc import Iterable
+from typing import TYPE_CHECKING
+lazy from collections.abc import Iterable
 
 import htpy as h
-from django.http import HttpRequest
 from django.templatetags.static import static
 from django.urls import reverse
+lazy from django.http import HttpRequest
 
 from sambo.components import page
 
-from .models import CheckList, CheckListItem
+if TYPE_CHECKING:
+    from .models import CheckList, CheckListItem
 
 
 def item(instance: CheckListItem) -> h.Element:

@@ -17,7 +17,7 @@ dependencies = [
   "python-dateutil",
   "sentry-sdk[django]>=2.49.0",
 ]
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.15"
 
 [build-system]
 build-backend = "flit_core.buildapi"
