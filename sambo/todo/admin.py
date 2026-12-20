@@ -33,4 +33,5 @@ class ListAdmin(admin.ModelAdmin[CheckList]):
 
     @admin.display(description="Antal punkter")
     def admin_number_of_items(self, instance: CheckList) -> str:
-        return str(instance.items.count())
+        # error[missing-attribute]: Object of type `CheckList` has no attribute `items`
+        return str(instance.items.count())  # ty: ignore[missing-attribute]

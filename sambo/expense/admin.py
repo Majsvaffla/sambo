@@ -37,5 +37,6 @@ class BillAdmin(admin.ModelAdmin[Bill]):
 
     @admin.display(description="Summa")
     def admin_total_amount(self, instance: Bill) -> str:
-        total_amount = sum((x.amount for x in instance.expenses.all()), start=Decimal())
+        # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+        total_amount = sum((x.amount for x in instance.expenses.all()), start=Decimal())  # ty: ignore[missing-attribute]
         return format_money(total_amount)

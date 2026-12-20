@@ -66,7 +66,8 @@ class User(AbstractBaseUser):
 
         return app_label in ("sambo",)
 
-    objects = UserManager()
+    # error[invalid-assignment]: Object of type `UserManager` is not assignable to `Manager[Self@Model]`
+    objects = UserManager()  # ty:ignore[invalid-assignment]
 
     def __str__(self) -> str:
         return self.email

@@ -29,8 +29,8 @@ def upload(request: HttpRequest) -> HttpResponse:
         if not request.FILES:
             return HttpResponse("Exactly one file must be uploaded at a time.", status=400)
 
-        # Incompatible types in assignment (expression has type "Iterator[UploadedFile | list[object]]", variable has type "Sequence[UploadedFile]")  # noqa: E501
-        files: t.Sequence[UploadedFile] = list(request.FILES.values())  # type: ignore[arg-type]
+        # error[invalid-assignment]: Object of type `list[UploadedFile | list[object]]` is not assignable to `list[UploadedFile]` # noqa
+        files: list[UploadedFile] = list(request.FILES.values())  # ty:ignore[invalid-assignment]
         if len(files) != 1:
             return HttpResponse("Exactly one file must be uploaded at a time.", status=400)
 

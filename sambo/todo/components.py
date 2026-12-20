@@ -41,7 +41,8 @@ def item(instance: CheckListItem) -> h.Element:
 
 
 def items(instance: CheckList) -> Iterable[h.Element]:
-    for i in instance.items.order_by("-pk"):
+    # error[missing-attribute]: Object of type `CheckList` has no attribute `items`
+    for i in instance.items.order_by("-pk"):  # ty: ignore[missing-attribute]
         yield h.li[item(i)]
 
 

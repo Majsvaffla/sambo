@@ -197,7 +197,8 @@ def bill(instance: Bill, settled_at: date) -> h.Element:
     unsettled_expenses_by_spendor: dict[str, list[Expense]] = defaultdict(list)
     unsettled_amount = Decimal(0)
 
-    for expense in instance.expenses.filter(settled_at__gt=settled_at).order_by("-spent_at"):
+    # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+    for expense in instance.expenses.filter(settled_at__gt=settled_at).order_by("-spent_at"):  # ty: ignore[missing-attribute]
         unsettled_expenses_by_spendor[expense.paid_by].append(expense)
         unsettled_amount += expense.amount
 
@@ -249,7 +250,8 @@ def bill_page(request: HttpRequest, instance: Bill, settled_at: date) -> h.Eleme
 
 
 def copy_page(request: HttpRequest, instance: Bill, spent_at: date) -> h.Element:
-    settled_expenses = instance.expenses.filter(spent_at__gte=spent_at).order_by("-spent_at")
+    # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+    settled_expenses = instance.expenses.filter(spent_at__gte=spent_at).order_by("-spent_at")  # ty: ignore[missing-attribute]
     rows = list(expense_rows(settled_expenses, editable=False, checkable=True))
 
     return _page(

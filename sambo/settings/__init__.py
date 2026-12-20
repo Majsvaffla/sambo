@@ -14,8 +14,8 @@ DATABASES["default"]["ATOMIC_REQUESTS"] = True
 
 # Type hints (and docs) says a Traversable object is returned from importlib.resources.files but
 # an actual Path object is returned runtime thus we wrap it in its constructor to force the proper type.
-# error: Argument 1 to "Path" has incompatible type "Traversable"; expected "str | PathLike[str]"
-PROJECT_ROOT = Path(importlib.resources.files("sambo"))  # type: ignore[arg-type]
+# error[invalid-argument-type]: Argument to constructor `Path.__new__` is incorrect
+PROJECT_ROOT = Path(importlib.resources.files("sambo"))  # ty:ignore[invalid-argument-type]
 
 INSTALLED_APPS = [
     "django.contrib.admin",

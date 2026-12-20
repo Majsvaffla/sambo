@@ -66,7 +66,8 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
 
         assert request.POST["action"] == "copy"
 
-        bill_instance.expenses.bulk_create(
+        # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+        bill_instance.expenses.bulk_create(  # ty:ignore[missing-attribute]
             Expense(
                 description=expense.description,
                 spent_at=date(
@@ -78,7 +79,8 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
                 amount=0,
                 bill=bill_instance,
             )
-            for expense in bill_instance.expenses.filter(pk__in=(int(x) for x in request.POST.getlist("expenses")))
+            # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+            for expense in bill_instance.expenses.filter(pk__in=(int(x) for x in request.POST.getlist("expenses")))  # ty: ignore[missing-attribute]
         )
         return _hx_redirect_to_bill(bill_identifier)
 
@@ -88,7 +90,8 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
 def expense(request: HttpRequest, bill_identifier: UUID, expense_pk: int | None = None) -> HttpResponse:
     bill_instance = get_object_or_404(Bill.objects, identifier=bill_identifier)
     expense_instance = (
-        get_object_or_404(bill_instance.expenses, pk=expense_pk) if expense_pk else Expense(bill=bill_instance)
+        # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+        get_object_or_404(bill_instance.expenses, pk=expense_pk) if expense_pk else Expense(bill=bill_instance)  # ty:ignore[missing-attribute]
     )
 
     if request.method == "GET":
@@ -121,7 +124,8 @@ def settle(request: HttpRequest, bill_identifier: UUID) -> HttpResponse:
         spendors: set[str] = set()
         unsettled_amount = Decimal(0)
 
-        for expense in bill_instance.expenses.filter(settled_at__gt=today).order_by("-spent_at"):
+        # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+        for expense in bill_instance.expenses.filter(settled_at__gt=today).order_by("-spent_at"):  # ty:ignore[missing-attribute]
             if expense.paid_by:
                 spendors.add(expense.paid_by)
             unsettled_amount += expense.amount
@@ -134,7 +138,8 @@ def settle(request: HttpRequest, bill_identifier: UUID) -> HttpResponse:
         return HttpResponse(components.settle_page(request, bill_instance, unsettled_amount, max(2, split_by)))
 
     if request.method == "POST":
-        bill_instance.expenses.filter(settled_at__gte=today).update(settled_at=today)
+        # error[missing-attribute]: Object of type `Bill` has no attribute `expenses`
+        bill_instance.expenses.filter(settled_at__gte=today).update(settled_at=today)  # ty:ignore[missing-attribute]
         return _hx_redirect_to_bill(bill_identifier)
 
     return HttpResponse(status=405)

@@ -1,0 +1,9 @@
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  nixpkgs-python:
+    # Deliberately NOT following our own `nixpkgs` here: nixpkgs-python's
+    # cachix cache only has prebuilt binaries for Python built against nixpkgs-python's own pinned
+    # nixpkgs. Overriding it to follow ours changes the derivation hash, so it no longer matches
+    # anything in the cache and Nix compiles CPython from source on every machine (including CI).
+    url: github:cachix/nixpkgs-python

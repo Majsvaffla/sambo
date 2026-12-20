@@ -1,0 +1,18 @@
+#! /usr/bin/env bash
+
+set -euo pipefail
+
+version=$(grep -oP 'version = "\K[0-9.]+(?=";)' devenv.nix)
+rev=$(python3 -c "import json; print(json.load(open('devenv.lock'))['nodes']['nixpkgs-python']['locked']['rev'])")
+
+out_path=$(nix eval --raw "github:cachix/nixpkgs-python/${rev}#packages.x86_64-linux.\"${version}\".outPath")
+hash=$(basename "$out_path" | cut -d- -f1)
+
+if ! curl -sf -o /dev/null "https://nixpkgs-python.cachix.org/${hash}.narinfo"; then
+	echo "Python ${version} (pinned in devenv.nix) has no cached build on nixpkgs-python.cachix.org." >&2
+	echo "Nix would have to build CPython from source in every CI check." >&2
+	echo "Pin an earlier patch version, or wait for https://github.com/cachix/nixpkgs-python to catch up." >&2
+	exit 1
+fi
+
+echo "Python ${version} is cached on nixpkgs-python.cachix.org."
