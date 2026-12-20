@@ -128,8 +128,6 @@ jobs:
   pytest:
     runs-on: ubuntu-latest
     env:
-      DJANGO_SETTINGS_MODULE: linkans.conf.settings.development
-      DATABASE_URL: postgres:///linkans
       PYTHONPATH: .
     steps:
       - uses: actions/checkout@v7
