@@ -23,9 +23,7 @@
     packages = with pkgs; [
         nil
         nixpkgs-fmt
-        python315Packages.django-types
         python315Packages.ty
-        python315Packages.types-python-dateutil
         ruff
         shellcheck
         yaml-language-server

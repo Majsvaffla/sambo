@@ -24,8 +24,7 @@ class UserManager(BaseUserManager["User"]):
 
 class User(AbstractBaseUser):
     email = models.EmailField("mejladress", unique=True)
-    # error[invalid-assignment]: Object of type `BooleanField[bool]` is not assignable to `bool`
-    is_active = models.BooleanField("är aktiv")  # ty:ignore[invalid-assignment]
+    is_active = models.BooleanField("är aktiv")
     is_superuser = models.BooleanField("är superadmin")
 
     class Meta:
@@ -34,8 +33,7 @@ class User(AbstractBaseUser):
 
     USERNAME_FIELD = "email"
     EMAIL_FIELD = "email"
-    # error[incompatible-attribute-override]: Invalid override of attribute `REQUIRED_FIELDS`
-    REQUIRED_FIELDS: t.ClassVar[list[str]] = []  # ty:ignore[incompatible-attribute-override]
+    REQUIRED_FIELDS: t.ClassVar[list[str]] = []
 
     is_staff = True  # Allow access to admin
 
