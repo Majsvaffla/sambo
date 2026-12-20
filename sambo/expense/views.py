@@ -35,7 +35,7 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
     today = _today()
 
     if request.method == "GET":
-        if bill_instance is None:
+        if bill_identifier is None:
             raise BadRequest("Expected a bill identifier")
         if request.GET.get("action") == "copy":
             if "spent_at" in request.GET:
