@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from django.core.exceptions import BadRequest
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -19,12 +20,14 @@ def check_list(request: HttpRequest, list_identifier: UUID | None = None) -> Htt
     list_instance = get_object_or_404(CheckList.objects, identifier=list_identifier) if list_identifier else CheckList()
 
     if request.method == "GET":
+        if list_identifier is None:
+            raise BadRequest("Expected a list identifier")
         return HttpResponse(components.check_list(request, list_instance))
 
     if request.method == "POST":
         if list_identifier is None:
             if "name" not in request.POST:
-                return HttpResponse(status=400)
+                raise BadRequest("Expected a list name")
 
             if honeypot.is_absent(request):
                 return honeypot.respond()
