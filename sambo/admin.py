@@ -16,7 +16,8 @@ class SamboAdminSite(admin.AdminSite):
     site_header = "sambo.tordavid.xyz"
     site_title = site_header
     index_title = "Administration"
-    site_url = None
+    # error[invalid-assignment]: Object of type `None` is not assignable to `str`
+    site_url = None  # ty: ignore[invalid-assignment]
     enable_nav_sidebar = False
 
 

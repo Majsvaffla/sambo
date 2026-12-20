@@ -39,7 +39,7 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
             raise BadRequest("Expected a bill identifier")
         if request.GET.get("action") == "copy":
             if "spent_at" in request.GET:
-                spent_at = date.fromisoformat(request.GET["spent_at"])
+                spent_at = date.fromisoformat(str(request.GET["spent_at"]))
             else:
                 last_month = today - relativedelta(months=1)
                 spent_at = date(last_month.year, last_month.month, 1)

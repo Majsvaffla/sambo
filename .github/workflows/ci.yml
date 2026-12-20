@@ -123,7 +123,7 @@ jobs:
           echo "$PWD/.devenv/state/venv/bin" >> "$GITHUB_PATH"
 
       - name: ty
-        run: ty check
+        run: uv run ty check
 
   pytest:
     runs-on: ubuntu-latest
@@ -167,4 +167,4 @@ jobs:
           devenv shell -- env | grep -E "^(PGHOST|PGDATA|PGPORT)=" >> "$GITHUB_ENV"
 
       - name: pytest
-        run: pytest
+        run: uv run pytest
