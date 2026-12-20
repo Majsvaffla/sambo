@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from dateutil.relativedelta import relativedelta
+from django.core.exceptions import BadRequest
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -34,6 +35,8 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
     today = _today()
 
     if request.method == "GET":
+        if bill_instance is None:
+            raise BadRequest("Expected a bill identifier")
         if request.GET.get("action") == "copy":
             if "spent_at" in request.GET:
                 spent_at = date.fromisoformat(request.GET["spent_at"])
@@ -48,7 +51,7 @@ def bill(request: HttpRequest, bill_identifier: UUID | None = None) -> HttpRespo
     if request.method == "POST":
         if bill_identifier is None:
             if "name" not in request.POST:
-                return HttpResponse(status=400)
+                raise BadRequest("Expected a bill name")
 
             if honeypot.is_absent(request):
                 return honeypot.respond()
